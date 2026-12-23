@@ -1,0 +1,22 @@
+[project]
+name = "sttlab"
+version = "0.1.0"
+license = "MIT"
+description = "R&D harness for trying and benchmarking on-device speech-to-text engines (Cactus Whistle vs Moonshine)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "jiwer",                    # word / character error rate
+    "psutil",                   # peak memory, CPU affinity
+    "moonshine-voice>=0.1.6",   # Moonshine (ONNX Runtime, CPU)
+    "cactus-compute[mic]>=4.1", # Whistle on the Cactus engine; [mic] = sounddevice + soxr
+]
+
+[project.optional-dependencies]
+ui = ["gradio>=5"]    # `sttlab playground`
+data = ["pyarrow"]    # `sttlab fetch-samples` (reads a parquet file)
+
+[tool.uv]
+# This is an application, not a library: `uv sync` installs deps only,
+# and you run the code with `uv run python -m sttlab ...` from this folder.
+package = false
